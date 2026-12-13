@@ -1,0 +1,22 @@
+name: Build personal website
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'personal-website/**'
+      - '.github/workflows/personal-website.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+
+      - name: Build the Docker image
+        run: docker build -t personal-website ./personal-website
