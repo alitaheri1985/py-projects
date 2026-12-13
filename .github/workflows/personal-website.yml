@@ -7,7 +7,7 @@ on:
     paths:
       - 'personal-website/**'
       - '.github/workflows/personal-website.yml'
-
+   
 permissions:
   contents: read
 
@@ -18,5 +18,8 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v6
 
+      - name: update ubuntu
+        run: sudo apt-get update
+      
       - name: Build the Docker image
         run: docker build -t personal-website ./personal-website
